@@ -9,6 +9,7 @@
 - ⏳ Google met jusqu'à 24-36 h à propager les droits Play du compte noreply (l'API répond 401 en attendant) : pendant ce temps un achat est activé 7 jours à titre provisoire (UNVERIFIED).
 - ✅ IBAN ajouté (en attente de validation par Google).
 - ✅ 14/11 : build 1.1.0 (26) signé avec la clé d'envoi (android/app/spotmycar-release-key.keystore, mot de passe dans android/key.properties sur le PC d'Owen) et publié en test interne : https://play.google.com/apps/internaltest/4700529544740792873
+- ✅ 05/12 : 1.1.0 (30) refusée (bouton de connexion « muet » : écran noir après connexion du compte d'examen reviewer@spotmycar.app, profil incomplet). Corrigé en 1.1.0 (32) (auth_gate lit profileCompleted sans planter, compte d'examen sans code e-mail, login avec message d'erreur toujours) et renvoyée en production.
 - ✅ 27/11 : accès production accordé ; 1.1.0 (30) envoyée en PRODUCTION pour examen (178 pays + reste du monde). Déclarations mises à jour : annonces = oui, identifiant publicitaire (pub), sécurité des données (achats, diagnostics, journaux de plantage, ID appareil partagés pour AdMob). AD_ID réactivé dans le manifeste.
 - ✅ 15/11 : build 1.1.0 (28) publié en test interne (anti-doublons plaque/photo/même voiture, XP dégressive).
 - ✅ 15/11 : serveur version 8 (journal « 🐞 Erreur dans l'appli » dans la console). Build 1.1.0 (27) : plus d'écran gris, démarrage sombre avec logo, message « Pas de vidéo disponible » si AdMob ne renvoie rien, préchargement des vidéos 8 s après le lancement.
