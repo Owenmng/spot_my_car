@@ -13,6 +13,9 @@ import 'package:spot_my_car/services/remote_config_service.dart';
 import 'package:spot_my_car/screens/system_screens.dart';
 import 'package:spot_my_car/screens/verify_email_screen.dart';
 
+/// Compte de test donné à Google Play pour l'examen de l'appli : il ne peut pas recevoir de code par e-mail.
+const _reviewerEmail = 'reviewer@spotmycar.app';
+
 class AuthGate extends StatefulWidget {
   const AuthGate({super.key});
 
@@ -77,12 +80,13 @@ class _AuthGateState extends State<AuthGate> {
             if (data != null &&
                 data['emailCodeRequired'] == true &&
                 data['emailCodeVerified'] != true &&
+                authSnapshot.data!.email != _reviewerEmail &&
                 RemoteConfig.instance.feature('emailVerification')) {
               return const VerifyEmailScreen();
             }
 
             // Si le document n'existe pas ou si le profil n'est pas complet -> OK, on ne touche pas
-            if (!userDocSnapshot.hasData || !userDocSnapshot.data!.exists || userDocSnapshot.data!.get('profileCompleted') != true) {
+            if (!userDocSnapshot.hasData || !userDocSnapshot.data!.exists || (data?['profileCompleted'] != true)) {
               return const ProfileSetupScreen();
             }
             
