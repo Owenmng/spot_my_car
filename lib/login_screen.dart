@@ -12,6 +12,7 @@ import 'package:spot_my_car/theme/app_theme.dart';
 import 'package:spot_my_car/signup_screen.dart';
 import 'package:spot_my_car/widgets/ui_kit.dart';
 import 'package:spot_my_car/widgets/language_picker.dart';
+import 'package:spot_my_car/services/error_reporter.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -37,19 +38,45 @@ class _LoginScreenState extends State<LoginScreen> {
       _isLoading = true;
     });
     try {
-      await FirebaseAuth.instance.signInWithEmailAndPassword(
-          email: _emailController.text.trim(),
-          password: _passwordController.text.trim());
-    } on FirebaseAuthException catch (e) {
-      String errorMessage = tr('Une erreur est survenue.');
-      if (e.code == 'user-not-found' ||
-          e.code == 'wrong-password' ||
-          e.code == 'invalid-credential') {
-        errorMessage = tr('Email ou mot de passe incorrect.');
+      final email = _emailController.text.trim();
+      final password = _passwordController.text.trim();
+      if (email.isEmpty || password.isEmpty) {
+        throw FirebaseAuthException(code: 'missing-fields');
+      }
+      FocusScope.of(context).unfocus();
+      await FirebaseAuth.instance
+          .signInWithEmailAndPassword(email: email, password: password)
+          .timeout(const Duration(seconds: 25));
+    } catch (e, st) {
+      // Toujours une réponse visible : jamais de bouton qui « ne fait rien ».
+      String errorMessage = tr('Connexion impossible pour le moment. Vérifie ta connexion et réessaie.');
+      if (e is FirebaseAuthException) {
+        switch (e.code) {
+          case 'user-not-found':
+          case 'wrong-password':
+          case 'invalid-credential':
+          case 'invalid-email':
+            errorMessage = tr('Email ou mot de passe incorrect.');
+            break;
+          case 'missing-fields':
+            errorMessage = tr('Entre ton e-mail et ton mot de passe.');
+            break;
+          case 'too-many-requests':
+            errorMessage = tr('Trop de tentatives. Réessaie dans quelques minutes.');
+            break;
+          case 'user-disabled':
+            errorMessage = tr('Ce compte a été désactivé.');
+            break;
+        }
+        if (e.code != 'missing-fields' && e.code != 'invalid-credential' && e.code != 'wrong-password') {
+          ErrorReporter.report('login: ${e.code} ${e.message ?? ''}', st, where: 'login');
+        }
+      } else {
+        ErrorReporter.report('login: $e', st, where: 'login');
       }
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(errorMessage), backgroundColor: Colors.red));
+            SnackBar(content: Text(errorMessage), backgroundColor: Colors.red, behavior: SnackBarBehavior.floating));
       }
     } finally {
       if (mounted) {
