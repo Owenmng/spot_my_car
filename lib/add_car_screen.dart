@@ -723,7 +723,7 @@ class _PhotoStage extends StatelessWidget {
           borderRadius: BorderRadius.circular(AppRadius.xl),
           child: AspectRatio(
             aspectRatio: 4 / 3,
-            child: Image.memory(photo!, fit: BoxFit.cover, gaplessPlayback: true),
+            child: Image.memory(photo!, fit: BoxFit.cover, gaplessPlayback: true, cacheWidth: 1080),
           ),
         ),
         if (analyzing) const Positioned.fill(child: _ScanOverlay()),

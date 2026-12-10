@@ -337,7 +337,7 @@ class _Front extends StatelessWidget {
             children: [
               Expanded(
                 child: draft.photo != null
-                    ? Image.memory(draft.photo!, fit: BoxFit.cover)
+                    ? Image.memory(draft.photo!, fit: BoxFit.cover, cacheWidth: 1080)
                     : ColoredBox(
                         color: AppColors.panel,
                         child: Center(child: Text(draft.brandName.isEmpty ? '?' : draft.brandName[0], style: AppText.display(80, color: Colors.white24))),

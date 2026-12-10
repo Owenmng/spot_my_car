@@ -220,7 +220,7 @@ class _Identity extends StatelessWidget {
           decoration: BoxDecoration(shape: BoxShape.circle, gradient: SweepGradient(colors: [accent, accent.withValues(alpha: 0.2), accent])),
           child: CircleAvatar(
             backgroundColor: AppColors.panelHi,
-            backgroundImage: hasPhoto ? NetworkImage(photoUrl!, headers: kImageHeaders) : null,
+            backgroundImage: hasPhoto ? ResizeImage(NetworkImage(photoUrl!, headers: kImageHeaders), width: 400) : null,
             child: hasPhoto ? null : Text(initials.isEmpty ? '?' : initials, style: AppText.display(24)),
           ),
         ),

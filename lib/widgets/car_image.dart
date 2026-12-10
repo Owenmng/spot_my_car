@@ -49,7 +49,20 @@ class _Chain extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Décoder l'image à la taille où elle est affichée (et pas en pleine résolution) :
+    // c'est ce qui faisait grimper la mémoire avec les photos du catalogue.
+    return LayoutBuilder(builder: (context, c) {
+      final dpr = MediaQuery.devicePixelRatioOf(context);
+      final w = c.maxWidth.isFinite ? c.maxWidth : MediaQuery.sizeOf(context).width;
+      final cacheW = (w * dpr).clamp(64, 1080).round();
+      return _image(cacheW);
+    });
+  }
+
+  Widget _image(int cacheW) {
     return CachedNetworkImage(
+      memCacheWidth: cacheW,
+      maxWidthDiskCache: 1080,
       imageUrl: sources[index],
       cacheManager: CustomCacheManager(),
       httpHeaders: kImageHeaders,
@@ -203,7 +216,7 @@ class SpotImage extends StatelessWidget {
         if (bytes == null) return fallback;
         return ClipRRect(
           borderRadius: borderRadius,
-          child: Image.memory(bytes, fit: BoxFit.cover, width: double.infinity, height: double.infinity, gaplessPlayback: true),
+          child: Image.memory(bytes, fit: BoxFit.cover, width: double.infinity, height: double.infinity, gaplessPlayback: true, cacheWidth: 1080),
         );
       },
     );

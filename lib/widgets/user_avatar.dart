@@ -15,7 +15,7 @@ class UserAvatar extends StatelessWidget {
   Widget build(BuildContext context) {
     final url = photoUrl;
     ImageProvider? image;
-    if (url != null && url.startsWith('http')) image = NetworkImage(url, headers: kImageHeaders);
+    if (url != null && url.startsWith('http')) image = ResizeImage(NetworkImage(url, headers: kImageHeaders), width: 256);
     if (url != null && url.startsWith('assets/')) image = AssetImage(url);
 
     return Container(

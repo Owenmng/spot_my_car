@@ -8,14 +8,13 @@
 -keep class org.tensorflow.lite.** { *; }
 -dontwarn org.tensorflow.lite.**
 
-# --- Firebase / Google Play services ---
--keep class com.google.firebase.** { *; }
+# --- Firebase / Google Play services / AdMob ---
+# Ces bibliothèques fournissent leurs propres règles : on ne les garde plus en entier,
+# sinon R8 ne peut rien optimiser (Play demande au moins 25 % d'obscurcissement).
 -dontwarn com.google.firebase.**
--keep class com.google.android.gms.** { *; }
 -dontwarn com.google.android.gms.**
 
-# --- Gson (souvent utilisé par Firebase) ---
--keep class com.google.gson.** { *; }
+# --- Gson ---
 -keep class sun.misc.Unsafe { *; }
 -dontwarn com.google.gson.**
 

@@ -157,6 +157,7 @@ class BrandLogo extends StatelessWidget {
           ? fallback
           : CachedNetworkImage(
               imageUrl: url!,
+              memCacheWidth: (size * 3).round(),
               cacheManager: CustomCacheManager(),
       httpHeaders: kImageHeaders,
               fit: BoxFit.contain,
