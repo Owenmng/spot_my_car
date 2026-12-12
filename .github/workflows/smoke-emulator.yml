@@ -64,9 +64,11 @@ jobs:
           adb logcat -d > smoke/logcat.txt
           adb exec-out screencap -p > smoke/ecran.png
           adb shell pidof $PKG > smoke/pid.txt || true
-          grep -n -A40 "FATAL EXCEPTION\|Fatal signal\|AndroidRuntime" smoke/logcat.txt > smoke/crash.txt || true
-          echo "PID: $(cat smoke/pid.txt)"; cat smoke/crash.txt | head -80
-          if [ -s smoke/crash.txt ] || [ ! -s smoke/pid.txt ]; then echo "PLANTAGE"; exit 1; fi
+          adb logcat -d -b crash > smoke/crash.txt
+          echo "PID: $(cat smoke/pid.txt)"
+          echo "===== TAMPON CRASH ====="; head -150 smoke/crash.txt
+          echo "===== LOGCAT APPLI ====="; grep -i "spotmycar\|flutter\|ActivityManager.*Process\|DEBUG   \|libc    " smoke/logcat.txt | head -150
+          if grep -q "spotmycar" smoke/crash.txt || [ ! -s smoke/pid.txt ]; then echo "PLANTAGE"; exit 1; fi
           echo "DEMARRAGE OK"
           SH
           chmod +x /tmp/smoke.sh
