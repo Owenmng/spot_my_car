@@ -5,7 +5,7 @@ name: Test de démarrage (émulateur)
 
 on:
   push:
-    branches: ['agp9']
+    branches: ['agp9', 'wip/v1-1']
   workflow_dispatch:
 
 concurrency:
@@ -21,13 +21,9 @@ jobs:
       matrix:
         include:
           - name: agp9
-            ref: agp9
+            ref: ${{ github.ref_name }}
             flutter: 3.50.x
             java: '21'
-          - name: temoin-v35
-            ref: wip/v1-1
-            flutter: 3.47.9
-            java: '17'
     name: ${{ matrix.name }}
     steps:
       - uses: actions/checkout@v4
